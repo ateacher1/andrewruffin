@@ -1,0 +1,88 @@
+:root{--ink:#000;--charcoal:#33373b;--line:#d9dbdd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--charcoal);font:1.05rem/1.65 Georgia,serif}
+h1,h2,h3,h4,nav,summary,.outlets{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.2}
+a{color:inherit}
+header,main,.site{max-width:68rem;margin:auto;padding:1.5rem}
+header{border-bottom:3px solid var(--ink)}
+h1{font-size:clamp(2.5rem,9vw,5.5rem);letter-spacing:-.04em;margin:.5rem 0}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.95rem}
+h2{font-size:2.2rem;margin:0 0 .5rem}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:2rem 0 4rem}
+img{max-width:100%;height:auto;border:1px solid var(--line)}
+.shelf img{width:100%;aspect-ratio:2/3;object-fit:contain;background:#f5f5f6}
+blockquote{margin:1rem 0 0;padding:0}
+blockquote h4{margin:0}
+blockquote p{margin:.25rem 0}
+blockquote footer{font-size:.85rem}
+.stars{letter-spacing:.15em;color:var(--ink)}
+.book{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;border-top:1px solid var(--line);padding:4rem 0}
+summary{display:inline-block;background:var(--ink);color:#fff;padding:.8rem 2rem;cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+.outlets{display:flex;flex-wrap:wrap;gap:.75rem}
+.outlets a{border:2px solid var(--charcoal);padding:.6rem 1.25rem;text-decoration:none}
+.outlets a:hover{background:var(--charcoal);color:#fff}
+.reviews{margin-top:2.5rem}
+.reviews blockquote{border-top:1px solid var(--line);padding:1rem 0}
+#about{border-top:3px solid var(--ink);padding:3rem 0;max-width:42rem}
+.site{font-size:.85rem}
+@media(max-width:700px){.shelf,.book{grid-template-columns:1fr}.book{gap:1.5rem}.shelf{max-width:22rem;margin:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Revisions */
+:root{--accent:#94a7bf}
+nav{padding:1rem 1.5rem}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+h2{font-family:"Abhaya Libre",Georgia,serif;font-weight:800;font-size:2.5rem}
+.shelf img{aspect-ratio:2/3;height:auto;object-fit:cover}
+.shelf img[src$="crime-statistics.jpg"]{object-position:center bottom}
+.stars{color:#f28c00}
+.reviews h3,blockquote h4{color:var(--accent)}
+summary{background:var(--accent)}
+.outlets a{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.outlets a:hover{background:var(--charcoal);border-color:var(--charcoal)}
+
+/* Menu at right, above the black line */
+header nav{justify-content:flex-end;padding:0}
+summary{background:var(--ink)}
+.reviews h3,blockquote h4{color:var(--ink)}
+
+/* Animations */
+.shelf img{transition:transform .25s,box-shadow .25s}
+.shelf a:hover img,.shelf a:focus-visible img{transform:translateY(-8px);box-shadow:0 18px 30px -10px rgba(0,0,0,.4)}
+nav a,summary,.outlets a{transition:color .25s,background-color .25s,border-color .25s}
+summary:hover{background:var(--charcoal)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+h1,.shelf article{animation:rise .6s ease-out backwards}
+.shelf article:nth-child(1){animation-delay:.15s}
+.shelf article:nth-child(2){animation-delay:.3s}
+.shelf article:nth-child(3){animation-delay:.45s}
+details[open] .outlets{animation:rise .3s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Carousel */
+.carousel{display:grid;position:relative}
+.slide{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:4rem;padding:3rem 4.5rem 4.5rem;color:#fff;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.slide.on{opacity:1;visibility:visible}
+.slide img{width:min(19rem,100%);aspect-ratio:2/3;object-fit:cover;border:0;box-shadow:0 25px 50px rgba(0,0,0,.55)}
+.s-crime-statistics img{object-position:center bottom}
+.slide div{max-width:30rem}
+.slide h2{color:inherit;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05}
+.slide p{font:700 clamp(1.2rem,2.5vw,1.8rem)/1.35 "Helvetica Neue",Arial,sans-serif}
+.slide a{display:inline-block;background:#000;color:#fff;padding:.8rem 1.8rem;font:700 1rem Arial,sans-serif;text-decoration:none}
+.s-pretending{background:linear-gradient(105deg,#0f8fae 0%,#063a63 55%,#020b1f)}
+.s-pretending h2{color:#fdcc0d}
+.s-closure{background:linear-gradient(160deg,#a4060f 0%,#0a4fa8 50%,#1f7a12)}
+.s-crime-statistics{background:linear-gradient(115deg,#ffde59 0%,#ffb703 60%,#f0560a);color:#000}
+.s-crime-statistics h2{color:#b30000}
+.carousel button{position:absolute;border:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+.prev,.next{top:50%;translate:0 -50%;font-size:2.5rem;padding:.5rem .9rem}
+.prev{left:.5rem}.next{right:.5rem}
+.pause{bottom:1rem;right:1rem;padding:.4rem .9rem}
+@media(max-width:700px){.slide{flex-direction:column;gap:1.5rem;text-align:center;padding:2rem 3.5rem 4.5rem}.slide img{width:min(14rem,100%)}}
+
+/* Name and menu fonts */
+h1{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+header nav{font-family:"Source Sans 3",Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
